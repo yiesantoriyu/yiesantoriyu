@@ -18,6 +18,10 @@
 
 ### Projects
 
+<p><a href="https://yiesantoriyu.github.io/galvapole-fea/"><img src="./assets/card-galvapole.svg" width="100%" alt="Galvapole FEA, live demo: bend a 50 m lamp pole in your browser. Solved live with finite elements. Python and JavaScript."></a></p>
+
+<p align="right"><a href="https://github.com/yiesantoriyu/galvapole-fea">See the code and tests</a></p>
+
 <p><img src="./assets/card-daily-life.svg" width="100%" alt="Daily Life App: a web app that keeps my budget, bills, classes and tasks in one place. Built with Supabase and Vercel."></p>
 
 <p><img src="./assets/card-kajinota.svg" width="100%" alt="KajiNota: a study tool. Upload your notes, get a clear summary and an AI tutor that explains."></p>
@@ -26,7 +30,7 @@
 
 <p><img src="./assets/card-fatigue.svg" width="100%" alt="Fatigue Study: my final year project, in progress. How road loads slowly damage a car suspension arm. Python and signal analysis."></p>
 
-I am adding the code and write-ups here, one project at a time.
+I am adding the code and write-ups for the other projects, one at a time.
 
 ### Toolkit
 

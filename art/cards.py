@@ -51,8 +51,22 @@ def signal():
     return f'<g clip-path="url(#p)">{g}<g class="s">{P(d, SKY, 3.5)}</g></g>' + R(-190, -124, 120, 40, 20, "#22343a") + tx("Strain", -130, -96, 22, "#fff", 600, "middle")
 
 
+def pole():
+    bend = lambda t: 150 * (1.5 * t * t - .5 * t ** 3)                    # shape of a bent cantilever
+    pts = [(-110 + bend(i / 24), 104 - 206 * i / 24) for i in range(25)]
+    col = lambda t: "#e2302c" if t < .2 else "#f37a30" if t < .45 else "#f7c95c" if t < .7 else "#bac9d0"
+    o = P("M-110 104V-102", "#56686d", 2).replace("/>", ' stroke-dasharray="7 8"/>') + P("M-200 108H200", "#46585d", 5)
+    o += "".join(f'<path class="g g{i % 3}" d="M-196 {y}h{w}" stroke="#9cc4e8" stroke-width="3" stroke-linecap="round"/>' for i, (y, w) in enumerate(((-76, 46), (-34, 62), (8, 40), (50, 54))))
+    o += "".join(P(f"M{a[0]:.1f} {a[1]:.1f}L{b[0]:.1f} {b[1]:.1f}", col(i / 24), 11) for i, (a, b) in enumerate(zip(pts, pts[1:])))
+    x, y = pts[-1]
+    o += f'<circle cx="{x:.0f}" cy="{y:.0f}" r="44" fill="#ffe296" opacity=".16"/>' + P(f"M{x-26:.0f} {y:.0f}h52", "#fff1c4", 8)
+    return o + tx("7.76 m", 36, 34, 34, "#fff", 700) + tx("in 33.5 m/s wind", 36, 62, 19, FOG)
+
+
 CARDS = [
-    ("card-daily-life", "Daily Life App", "Web app", ["One place for my budget, bills,", "classes and tasks."], ["Supabase,", "Vercel"], LIME, daily(),
+    ("card-galvapole", "Galvapole FEA", "Live demo", ["Bend a 50 m lamp pole in your browser.", "Solved live with finite elements."], ["Python,", "JavaScript,", "FEA"], LIME, pole(),
+     "@keyframes g{from{transform:translateX(-26px);opacity:0}50%{opacity:1}to{transform:translateX(40px);opacity:0}}.g{animation:g 1.8s linear infinite}.g1{animation-delay:.6s}.g2{animation-delay:1.2s}"),
+    ("card-daily-life", "Daily Life App", "Web app", ["One place for my budget, bills,", "classes and tasks."], ["Supabase,", "Vercel"], "#ffd35c", daily(),
      "@keyframes g{from{transform:scaleX(0)}}.b{animation:g 1.2s cubic-bezier(.2,.8,.2,1) .3s backwards}.b1{animation-delay:.5s}.b2{animation-delay:.7s}"),
     ("card-kajinota", "KajiNota", "Study tool", ["Upload your notes. Get a clear summary", "and an AI tutor that explains."], ["Web app,", "AI"], TEAL, kaji(),
      "@keyframes g{from{transform:scaleX(0)}}@keyframes u{from{opacity:0;transform:translateY(14px)}}.h{transform-box:fill-box;animation:g .8s ease-out .5s backwards}.m1{animation:u .5s ease-out 1.2s backwards}.m2{animation:u .5s ease-out 1.9s backwards}"),
